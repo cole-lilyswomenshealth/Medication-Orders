@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Migration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            background: #0070f3;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0051cc;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <h1>Database Migration Tool</h1>
+    <p>This will copy all data from your old database to your new database.</p>
+    <p><strong>What will happen:</strong></p>
+    <ul>
+        <li>Copy ~2,887 transactions from old database</li>
+        <li>Copy ~3,832 invoices from old database</li>
+        <li>Skip any duplicates that already exist</li>
+        <li>Old database remains untouched (safe backup)</li>
+    </ul>
+    
+    <button id="migrateBtn" onclick="startMigration()">Start Migration</button>
+    
+    <div id="status"></div>
+
+    <script>
+        async function startMigration() {
+            const btn = document.getElementById('migrateBtn');
+            const status = document.getElementById('status');
+            
+            btn.disabled = true;
+            status.style.display = 'block';
+            status.className = 'loading';
+            status.innerHTML = '<strong>Migration in progress...</strong><br>This may take 1-2 minutes. Please wait...';
+            
+            try {
+                const response = await fetch('https://medication-orders.vercel.app/api/migrate?secret=migrate-databases-2024', {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    status.className = 'success';
+                    status.innerHTML = `
+                        <strong>✅ Migration Completed Successfully!</strong><br><br>
+                        <strong>Summary:</strong><br>
+                        • Transactions migrated: ${data.summary.transactionsMigrated}<br>
+                        • Invoices migrated: ${data.summary.invoicesMigrated}<br>
+                        • Total transactions in old DB: ${data.summary.totalTransactions}<br>
+                        • Total invoices in old DB: ${data.summary.totalInvoices}<br><br>
+                        Your new database now has all the data!
+                    `;
+                } else {
+                    throw new Error(data.error || 'Migration failed');
+                }
+            } catch (error) {
+                status.className = 'error';
+                status.innerHTML = `
+                    <strong>❌ Migration Failed</strong><br><br>
+                    Error: ${error.message}<br><br>
+                    Please check the Vercel logs for more details.
+                `;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

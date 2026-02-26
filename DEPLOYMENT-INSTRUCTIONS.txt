@@ -1,0 +1,24 @@
+VERCEL DEPLOYMENT - ANSWER THESE QUESTIONS EXACTLY:
+
+Question 1: "Set up and deploy ~/Desktop/transactions-tracker?"
+Answer: Y
+
+Question 2: "Which scope do you want to deploy to?"
+Answer: Select your account (use arrow keys, press Enter)
+
+Question 3: "Link to existing project?"
+Answer: N (CRITICAL - this creates a NEW project)
+
+Question 4: "What's your project's name?"
+Answer: medication-orders-v2
+(or any name DIFFERENT from "automation-invoice")
+
+Question 5: "In which directory is your code located?"
+Answer: ./ (just press Enter)
+
+Then it will start deploying!
+
+IMPORTANT: 
+- Question 3 MUST be "N" (No) - this ensures a new separate project
+- Question 4 MUST be a different name than your current project
+- Your current live app (automation-invoice.vercel.app) will NOT be affected

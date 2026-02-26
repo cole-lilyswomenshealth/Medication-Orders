@@ -1,0 +1,6 @@
+{
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/api/sync/logs/route": "app/api/sync/logs/route.js",
+  "/api/transactions/route": "app/api/transactions/route.js",
+  "/transactions/page": "app/transactions/page.js"
+}

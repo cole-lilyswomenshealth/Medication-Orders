@@ -61,13 +61,15 @@ interface TransactionTableProps {
   onUpdateDataSent?: (update: DataSentUpdate) => void;
   onRefresh?: () => void;
   loading?: boolean;
+  isNP?: boolean;
 }
 
 export function TransactionTable({ 
   transactions, 
   onUpdateDataSent,
   onRefresh,
-  loading = false 
+  loading = false,
+  isNP = false
 }: TransactionTableProps) {
   const [updatingRecords, setUpdatingRecords] = useState<Set<string>>(new Set());
   const [selectedInvoiceId, setSelectedInvoiceId] = useState<number | null>(null);
@@ -166,8 +168,12 @@ export function TransactionTable({
             <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[7%]">Status</TableHead>
             <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[7%]">Source</TableHead>
             <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[7%]">Date</TableHead>
-            <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[10%]">Assign NP</TableHead>
-            <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[6%]">New Sale</TableHead>
+            {isNP && (
+              <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[10%]">Assign NP</TableHead>
+            )}
+            {isNP && (
+              <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[6%]">New Sale</TableHead>
+            )}
             <TableHead className="text-center sticky top-0 bg-muted z-10 border-b w-[9%]">
               <div>Order Saved</div>
               <div>By Nurse</div>
@@ -231,26 +237,30 @@ export function TransactionTable({
                 </div>
               </TableCell>
               
-              <TableCell className="text-center">
-                <div className="flex justify-center">
-                  <NPAssignment
-                    transactionId={transaction.id}
-                    currentNP={transaction.assigned_np}
-                    isNewSale={transaction.is_new_sale}
-                    onUpdate={handleNPAssignment}
-                  />
-                </div>
-              </TableCell>
+              {isNP && (
+                <TableCell className="text-center">
+                  <div className="flex justify-center">
+                    <NPAssignment
+                      transactionId={transaction.id}
+                      currentNP={transaction.assigned_np}
+                      isNewSale={transaction.is_new_sale}
+                      onUpdate={handleNPAssignment}
+                    />
+                  </div>
+                </TableCell>
+              )}
               
-              <TableCell className="text-center">
-                <div className="text-xs font-medium">
-                  {transaction.is_new_sale ? (
-                    <span className="text-green-600">✓</span>
-                  ) : (
-                    <span className="text-muted-foreground">-</span>
-                  )}
-                </div>
-              </TableCell>
+              {isNP && (
+                <TableCell className="text-center">
+                  <div className="text-xs font-medium">
+                    {transaction.is_new_sale ? (
+                      <span className="text-green-600">✓</span>
+                    ) : (
+                      <span className="text-muted-foreground">-</span>
+                    )}
+                  </div>
+                </TableCell>
+              )}
               
               <TableCell className="text-center">
                 {onUpdateDataSent ? (

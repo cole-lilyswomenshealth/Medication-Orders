@@ -77,6 +77,7 @@ export default function TransactionsPage() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
+  const [isNP, setIsNP] = useState(false);
   const [filters, setFilters] = useState<FilterState>({
     search: '',
     status: 'all',
@@ -98,6 +99,14 @@ export default function TransactionsPage() {
     settled: 0,
     declined: 0
   });
+
+  // Fetch current user's role once on mount
+  useEffect(() => {
+    fetch('/api/user/role')
+      .then(res => res.json())
+      .then(data => setIsNP(data.role === 'np' || data.role === 'admin'))
+      .catch(() => setIsNP(false));
+  }, []);
 
   // Convert date range filter to actual dates
   const getDateRange = (dateRange: string) => {
@@ -255,6 +264,7 @@ export default function TransactionsPage() {
             onUpdateDataSent={handleUpdateDataSent}
             onRefresh={handleRefresh}
             loading={loading}
+            isNP={isNP}
           />
         </div>
 

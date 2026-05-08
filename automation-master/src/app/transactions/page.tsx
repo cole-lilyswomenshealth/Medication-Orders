@@ -271,7 +271,10 @@ export default function TransactionsPage() {
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
+          pageSize={pageSize}
+          totalCount={totalCount}
           onPageChange={setCurrentPage}
+          onPageSizeChange={setPageSize}
           className="mt-4"
         />
       </div>

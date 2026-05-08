@@ -34,11 +34,6 @@ interface ApiResponse {
 }
 
 export default function DashboardPage() {
-  // Redirect to transactions page as new default
-  if (typeof window !== 'undefined') {
-    window.location.href = '/transactions';
-    return null;
-  }
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
@@ -62,6 +57,11 @@ export default function DashboardPage() {
     dataNotSent: 0,
     pending: 0
   });
+
+  // Redirect to transactions page as new default
+  useEffect(() => {
+    window.location.href = '/transactions';
+  }, []);
 
   // Convert date range filter to actual dates
   const getDateRange = (dateRange: string) => {
@@ -370,7 +370,10 @@ export default function DashboardPage() {
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
+          pageSize={pageSize}
+          totalCount={totalCount}
           onPageChange={setCurrentPage}
+          onPageSizeChange={setPageSize}
           className="mt-4"
         />
       </div>
